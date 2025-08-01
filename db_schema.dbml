@@ -1,0 +1,35 @@
+Table users {
+  id integer [pk]
+  username varchar
+  password varchar
+  email varchar
+  first_name varchar
+  last_name varchar
+}
+
+Table posts {
+  id integer [pk]
+  title varchar
+  content text
+  author_id integer [ref: > users.id]
+  created_at datetime
+  updated_at datetime
+}
+
+Table comments {
+  id integer [pk]
+  content text
+  author_id integer [ref: > users.id]
+  post_id integer [ref: > posts.id]
+  created_at datetime
+}
+
+Table tags {
+  id integer [pk]
+  name varchar
+}
+
+Table post_tags {
+  post_id integer [ref: > posts.id]
+  tag_id integer [ref: > tags.id]
+}
